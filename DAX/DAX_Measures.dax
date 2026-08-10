@@ -1,0 +1,78 @@
+-- Q1: Total Sales
+TOTAL_SALES =
+SUM(Sales[SalesAmount])
+
+
+-- Q2: Unique Products Sold
+Unique_Products_Sold =
+DISTINCTCOUNT(Sales[ProductID])
+
+
+-- Q3: Total Cost - Calculated Column
+Total_Cost =
+Sales[Quantity] *
+RELATED(Products[CostPrice])
+
+
+-- Q4: Electronics Sales
+Electronics_Sale_Amt =
+CALCULATE(
+    [TOTAL_SALES],
+    Products[Category] = "Electronics"
+)
+
+
+-- Q5: Average Quantity for High-Value Transactions
+Avg_Quantity =
+CALCULATE(
+    AVERAGE(Sales[Quantity]),
+    Sales[SalesAmount] > 500
+)
+
+
+-- Q6: YTD Sales
+YTD_SALES =
+TOTALYTD(
+    [TOTAL_SALES],
+    'Calendar'[Date]
+)
+
+
+-- Q7: Percentage of Total Sales
+Percentage_Total_Sales =
+DIVIDE(
+    [TOTAL_SALES],
+    CALCULATE(
+        [TOTAL_SALES],
+        ALL(Sales)
+    )
+)
+
+
+-- Q8: Product Ranking
+Ranking_Product =
+RANKX(
+    ALL(Products[ProductName]),
+    [TOTAL_SALES],
+    ,
+    DESC,
+    DENSE
+)
+
+
+-- Q9: Total Profit
+Profit =
+SUMX(
+    Sales,
+    Sales[SalesAmount]
+        - Sales[Quantity] * RELATED(Products[CostPrice])
+)
+
+
+-- Q10: Days Since Last Sale
+Days_Between =
+DATEDIFF(
+    MAX(Sales[OrderDate]),
+    TODAY(),
+    DAY
+)
